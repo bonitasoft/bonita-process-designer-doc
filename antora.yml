@@ -13,7 +13,7 @@ asciidoc:
     # The version the Compose files of modules/installation/attachments/ install. Keep it equal to
     # the PD_VERSION default of their image line: the bonita-process-designer release and
     # promotion workflows read both and report any difference. No comment on the line itself.
-    pd-docker-version: '1.1.0'
+    pd-docker-version: '1.2.0'
     # Where the published site serves those files, for `curl -O`.
     pd-compose-url: 'https://documentation.ofelia.com/process-designer/latest/installation/_attachments'
     # page attributes (global configuration)

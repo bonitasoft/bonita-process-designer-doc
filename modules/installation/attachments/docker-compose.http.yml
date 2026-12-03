@@ -1,5 +1,5 @@
 # Process Designer - Docker Compose (single-JAR, plaintext HTTP opt-out)
-# Version: 1.1.0
+# Version: 1.2.0
 #
 # No TLS: the app is published directly on http://<server-address>:8080.
 # Use only on a trusted network or behind your own TLS-terminating proxy.
@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
 
   app:
-    image: ${PD_IMAGE:-bonitasoft.jfrog.io/docker/process-designer}:${PD_VERSION:-1.1.0}
+    image: ${PD_IMAGE:-bonitasoft.jfrog.io/docker/process-designer}:${PD_VERSION:-1.2.0}
     container_name: bpmn-app
     ports:
       - "8080:8080"
