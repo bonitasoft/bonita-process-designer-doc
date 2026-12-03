@@ -1,5 +1,5 @@
 # Process Designer - Docker Compose (single-JAR)
-# Version: 1.1.0
+# Version: 1.2.0
 #
 # Installation (see the Installation Guide, "Install with Docker"):
 #   1. Get the application image, in either of two ways:
@@ -127,7 +127,7 @@ services:
 
   app:
     # PD_IMAGE / PD_VERSION: see "Image" at the top of this file.
-    image: ${PD_IMAGE:-bonitasoft.jfrog.io/docker/process-designer}:${PD_VERSION:-1.1.0}
+    image: ${PD_IMAGE:-bonitasoft.jfrog.io/docker/process-designer}:${PD_VERSION:-1.2.0}
     container_name: bpmn-app
     # No host port: reached only via the caddy proxy. The single JAR
     # serves the UI and the API on one port (8080).
