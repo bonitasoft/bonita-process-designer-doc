@@ -54,7 +54,10 @@ Folders follow the same boundary:
 . Enter a unique *Group Name*.
 . Select *Create*. The group is created with no members yet.
 
+// TODO: recapture on 1.2 (1.1 capture: the AI line of the group cards changed)
 image::admin-groups.png[The Groups section of the admin panel,800]
+
+Each group card also shows the state of AI generation for the group, and an *AI quota* button to change it: see xref:administration:ai-quota.adoc[Manage AI quota].
 
 [#manage-members]
 == Add and remove members

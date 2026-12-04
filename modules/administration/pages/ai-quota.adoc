@@ -1,5 +1,5 @@
 = Manage AI quota
-:description: Set and monitor a per-group AI generation quota in {productName}, based on a rolling 30-day usage window.
+:description: Set and monitor the AI generation quota of each group in {productName}: unlimited, limited over a rolling 30-day window, or disabled.
 
 {description}
 
@@ -12,11 +12,13 @@ Managing quotas requires the **Admin** role. The quota itself applies to *everyo
 
 == How the quota works
 
-Every group has an AI generation limit:
+The AI generation of a group is in one of three states:
 
-* **No limit (default)** — the group can generate freely. This is the default for every group.
-* **A numeric limit** (for example `100`) — the group can run at most that many counted AI generations in any rolling 30-day window.
-* **`0`** — AI generation is fully blocked for the group.
+* *Unlimited* (the default) — the group can generate freely. Its usage is still counted and shown.
+* *Limited* — the group can run at most a given number of counted AI generations, for example `100`, in any rolling 30-day window.
+* *Disabled* — nobody, Admins included, can generate or modify a diagram of the group with AI. *Analyze*, which is never counted, stays available.
+
+NOTE: The three named states are available from {productName} 1.2. Before, the quota was a single number: no number meant unlimited, and `0` meant blocked. A quota set before the upgrade keeps its meaning: no number is *Unlimited*, `0` is *Disabled*, and any other number is *Limited*.
 
 [#what-counts]
 == What counts against the quota
@@ -46,16 +48,29 @@ Generate and Modify run as background jobs, and a job in progress already counts
 
 When a user runs an AI generation, {productName} charges the group that owns the **diagram** being worked on. Access is always checked first, so a user can never consume — or even see — the quota of a group they do not belong to.
 
-A diagram that does not belong to any group (a legacy, ungrouped diagram) is **not** quota-charged.
+A diagram that does not belong to any group (a legacy, ungrouped diagram) is **not** quota-charged, and no group setting blocks AI generation on it.
 
-== What users see when a group is over quota
+[#what-users-see]
+== What users see when a group is blocked
 
-When a group has reached its limit, the next attempt to generate is rejected immediately, *before* any AI processing happens — so it is fast and costs nothing.
+When a group has reached its limit, or when its AI generation is disabled, the next attempt to generate or modify is rejected immediately, *before* any AI processing happens — so it is fast and costs nothing. The message depends on the state:
 
-* On the **Generate** flow, the user sees a warning: _"Your group has reached its AI generation quota for the last 30 days. Ask an administrator to raise the limit."_
+[cols="1,3",options="header"]
+|===
+| State of the group | Message
+
+| *Limited*, limit reached
+| _"Your group has reached its AI generation quota for the last 30 days. Generations free up as days pass; an administrator can also raise the limit."_
+
+| *Disabled*
+| _"AI generation is disabled for your group. Contact an administrator if you need it."_
+|===
+
+* On the **Generate** flow, the user sees the message as a warning.
 * On the **Modify** tab, the same message appears inline.
+* When the request comes from the *Create New Diagram* wizard, the diagram that the wizard had just created is removed, and the message is shown on the home page.
 
-The user can either wait for earlier usage to age out of the 30-day window, or ask an Admin to raise the limit. If you lower a limit below a group's current usage, the group stays blocked until enough past generations age out.
+When the limit is reached, the user can either wait for earlier usage to age out of the 30-day window, or ask an Admin to raise the limit. If you lower a limit below a group's current usage, the group stays blocked until enough past generations age out. When AI generation is disabled, waiting changes nothing: only an Admin can change the state of the group.
 
 [NOTE]
 ====
@@ -66,22 +81,48 @@ A second, independent limit applies on the AI service side (a per-installation r
 
 Quotas are managed from the groups screen.
 
-. Open **Admin → Groups**. Each group card shows an AI usage line — for example `AI: 42 / 100 in the last 30 days`, or `AI: 7 / ∞ in the last 30 days` when the group is unlimited. The line is highlighted in red when the group is at or over its limit.
-. Click the lightning button on the group card to open the quota dialog.
-. Enter a numeric limit, or:
+. Open **Admin → Groups**. Each group card states the situation of the group in words: see <<monitor-usage>>.
+. Select *AI quota* on the group card. The *AI Generation Quota* dialog opens, and starts with the current usage of the group, for example "42 of 100 AI generations used in the last 30 days."
+. Under *AI generation for this group*, choose one of the three states:
 +
-* leave the field **empty** for unlimited generation;
-* enter **`0`** to block AI generation entirely for the group.
-. Save. The new limit takes effect immediately.
+* *Unlimited* — "No cap on the number of generations."
+* *Limited* — type the *Maximum number of generations* over the last 30 days: a whole number of 1 or more. To block AI generation, choose *Disabled* rather than typing `0`, which is refused.
+* *Disabled* — "Members of this group cannot use AI generation."
+. If your choice blocks the group at once, the dialog warns you before you save:
++
+* for *Disabled*: "AI generation will be blocked for this group's members as soon as you save.";
+* for a limit that the group has already reached, for example: "This group has already used 42 generations in the last 30 days: with a limit of 40, AI generation will be blocked as soon as you save."
+. Select *Save*. The new state takes effect immediately, and a message restates it, for example "Finance: AI generation limited to 100 over 30 days".
 
-image::admin-groups.png["A group card showing AI usage (used / limit) and the quota button",800]
-image::ai-quota-dialog.png[The AI generation quota dialog for a group,800]
+The dialog reminds you how the window works: "Each generation counts for 30 days, then frees up."
+
+// TODO screenshot on 1.2: the group card with the AI quota button and the usage line in words, and the AI Generation Quota dialog with its three choices (ai-quota-dialog.png, a 1.1 capture of the former one-field dialog, was removed)
 
 The quota dialog and labels are available in all supported interface languages.
 
+[#monitor-usage]
 == Monitor usage
 
-The `used / limit` figure on each group card reflects current consumption: confirmed generations in the last 30 days **plus** any generations currently in progress. This is exactly the same count the system uses to enforce the limit, so what you see is what is enforced.
+Each group card shows one line about AI generation, which depends on the state of the group:
+
+[cols="1,2",options="header"]
+|===
+| State of the group | Line on the group card
+
+| *Unlimited*
+| `AI: 7 generations (last 30 days) · no limit`
+
+| *Limited*, below the limit
+| `AI: 42 / 100 (last 30 days)`
+
+| *Limited*, limit reached
+| `AI: 100 / 100 (last 30 days) · quota reached`, highlighted
+
+| *Disabled*
+| `AI disabled`, with a "blocked" icon
+|===
+
+The usage figure reflects current consumption: confirmed generations in the last 30 days **plus** any generations currently in progress. This is exactly the same count the system uses to enforce the limit, so what you see is what is enforced.
 
 Because usage is an event log rather than a counter, deleting a group also removes its usage history. Deleting a user or a diagram keeps the related usage events, so the group's window count stays accurate.
 

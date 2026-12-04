@@ -28,14 +28,16 @@ The quickest way is to choose AI when you create the diagram:
 . On the Home page, click *Create New Diagram*.
 . In step 1 of the wizard, enter the *Diagram Title* and choose the *Group* (and, when your group has folders, the *Folder*), then click *Next*.
 . In step 2, *How would you like to start?*, choose *Generate with AI*.
-. In step 3, *Describe your process*, type your description in *Process Description* and click *Generate*.
+. In step 3, *Describe your process*, type your description in *Process Description*. A counter under the field shows the number of characters you typed against the maximum, for example `180/500`. Then click *Generate*.
+
+The maximum is the *AI Prompt Max Length* that an Admin sets (500 characters by default). The field lets you type more, but the counter then turns red, and *Generate* is refused with the message *Your description is 612 characters long; the limit is 500. Please shorten it.* No diagram is created until the description fits. Spaces at the start and at the end of the description are not counted. The counter is available from {productName} 1.2.
 
 The diagram is created, the editor opens and generation starts on its own. The wizard's *Generate with AI* choice is never greyed out: if AI turns out to be unavailable for the installation, the diagram is still created, and the editor opens on the *Welcome to your new diagram!* dialog, where you can choose *Start from scratch*. If the request is refused because AI is not enabled (*AI generation is not enabled. Ask an administrator to configure it.*), you are taken back to the Home page and the empty diagram is deleted.
 
 You can also generate from the editor, on a diagram you are working on:
 
 . Click the AI panel icon in the bar on the far left of the editor.
-. In the *Generate* tab, type a description of the process you want. A live character counter shows how many characters remain. In the AI panel, the maximum is configurable by an Admin (default 500 characters; range 200–2000); the wizard's *Process Description* field has no such limit. English prompts only.
+. In the *Generate* tab, type a description of the process you want. A live character counter shows how many characters remain. The maximum is the same *AI Prompt Max Length* setting as in the wizard, configurable by an Admin (default 500 characters; range 200–2000). In the AI panel, the field does not accept more characters than the maximum. English prompts only.
 . Optionally pick an AI provider for this generation (see <<provider-picker>>).
 . Click *Generate Diagram*.
 
@@ -113,14 +115,18 @@ When generation of a new, empty diagram fails, the welcome dialog opens again so
 [#quota]
 == AI generation quota
 
-Each group can have a cap on the number of AI requests it may run over a *rolling 30-day window*. The cap is set per group by an Admin and is shared by everyone in the group, regardless of role.
+An Admin sets the AI generation of each group to one of three states: unlimited, limited to a number of AI requests over a *rolling 30-day window*, or disabled. A limit is shared by everyone in the group, regardless of role.
 
 * *Generate* and *Modify* count against the quota. A request that fails is not counted.
 * *Analyze* does not count (it is read-only).
 
 The window is rolling: there is no scheduled reset. Older requests simply age out of the 30-day window, freeing capacity again.
 
-When a group is at its limit, the request is refused before any AI work starts, with the message *Your group has reached its AI generation quota for the last 30 days. Ask an administrator to raise the limit.* Wait for usage to age out of the window, or ask an Admin to raise the limit.
+When a group is at its limit, the request is refused before any AI work starts, with the message *Your group has reached its AI generation quota for the last 30 days. Generations free up as days pass; an administrator can also raise the limit.* Wait for usage to age out of the window, or ask an Admin to raise the limit.
+
+When an Admin has disabled AI generation for the group, *Generate* and *Modify* are refused with the message *AI generation is disabled for your group. Contact an administrator if you need it.* Waiting does not help: ask an Admin. *Analyze* stays available.
+
+When either refusal answers a generation started from the *Create New Diagram* wizard, the diagram that the wizard had just created is removed, and the message is shown on the Home page.
 
 For setting and monitoring quotas, see xref:administration:ai-quota.adoc[Manage AI quota].
 
@@ -128,7 +134,7 @@ For setting and monitoring quotas, see xref:administration:ai-quota.adoc[Manage 
 == Limitations
 
 * English-language prompts only.
-* In the AI panel, prompt length is limited (200–2000 characters, default 500).
+* The length of a generation prompt is limited, in the creation wizard and in the AI panel, by a setting of the installation (200–2000 characters, default 500).
 * Generation typically takes 20–40 seconds; a job that runs too long is stopped and can be retried.
 * A finished result is kept for a limited time (24 hours by default); if you return after that, run the request again.
 * Very complex processes may not generate accurately — review and refine the result.

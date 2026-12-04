@@ -1,17 +1,17 @@
 = Manage diagrams
-:description: Create, find, open, save, and delete BPMN diagrams from the {productName} home page.
+:description: Create, find, open, save, duplicate, and delete BPMN diagrams from the {productName} home page.
 
 {description}
 
-This page covers the day-to-day lifecycle of a diagram: creating one, finding it again on the home page, opening it in the editor, saving it, and removing it when it is no longer needed. In {productName}, "diagram" and "process" mean the same thing. To learn how to draw and connect elements once a diagram is open, see xref:user-guide:editing-diagrams.adoc[Edit a diagram]. To sort your processes into folders, see xref:user-guide:organize-processes-in-folders.adoc[Organize processes in folders].
+This page covers the day-to-day lifecycle of a diagram: creating one, finding it again on the home page, opening it in the editor, saving it, duplicating it, and removing it when it is no longer needed. In {productName}, "diagram" and "process" mean the same thing. To learn how to draw and connect elements once a diagram is open, see xref:user-guide:editing-diagrams.adoc[Edit a diagram]. To sort your processes into folders, see xref:user-guide:organize-processes-in-folders.adoc[Organize processes in folders].
 
 [#who-can-do-what]
 == Who can do what
 
 What you can do with diagrams depends on your role and on the groups you belong to:
 
-* *Reader* — view diagrams (in read-only mode) and read or add comments. Readers cannot create, edit, move, or delete diagrams.
-* *Creator* — create diagrams in the groups they belong to, and edit, move, or delete any diagram in those groups.
+* *Reader* — view diagrams (in read-only mode) and read or add comments. Readers cannot create, edit, duplicate, move, or delete diagrams.
+* *Creator* — create diagrams in the groups they belong to, and edit, duplicate, move, or delete any diagram in those groups.
 * *Admin* — full access to every diagram across all groups.
 
 Diagrams are *scoped to groups*: you only see and act on diagrams in the groups you belong to. Admins see all diagrams. For the full rights matrix, see xref:administration:permissions-and-roles.adoc[Roles and permissions].
@@ -29,7 +29,7 @@ Creators and Admins create a diagram with the *Create New Diagram* wizard, from 
 . Select *Next*.
 . On the *Method* step, choose how to start:
 ** *From Scratch* — "Start with a blank canvas". The diagram is created and opens in the editor at once.
-** *Generate with AI* — "Describe in plain language". The last step asks for a *Process Description*; select *Generate* to create the diagram and xref:user-guide:ai-generation.adoc[generate its content with AI].
+** *Generate with AI* — "Describe in plain language". The last step asks for a *Process Description*, with a counter of its characters against the maximum length set by an Admin; select *Generate* to create the diagram and xref:user-guide:ai-generation.adoc[generate its content with AI].
 ** *Import BPMN* — "Upload a .bpmn, .xml or .json file". The last step asks you to choose the file; select *Import* to create the diagram and load the file into it. See xref:user-guide:export-and-import.adoc[Export and import diagrams].
 
 A Creator who belongs to no group cannot create a diagram: the *Create New Diagram* button is disabled, with the note "Join a group to create diagrams — ask an administrator to add you to one." See xref:getting-started:create-your-first-diagram.adoc[Create your first diagram] for a full walkthrough.
@@ -56,10 +56,10 @@ Each diagram card shows:
 * a *thumbnail*, a preview of the canvas;
 * the *title*, followed, once the diagram has been saved, by a badge with its current version number, for example `v3` (see xref:user-guide:diagram-versioning.adoc[Version your diagrams]);
 * the *filing path*, when the diagram is in a folder or under another diagram, for example `Finance / Expense Claim`. Each segment of the path can be clicked. A folder segment opens that folder, a diagram segment opens the Tree view expanded down to it. A level you do not have access to is shown as "Level not accessible", without a link. A diagram at Home has no path;
-* a short excerpt of the *description*, the date of the last update and the *author*;
+* a short excerpt of the *description*, or "No description", in your language, when the diagram has none, then the date of the last update and the *author*;
 * its *group* and its *labels*.
 
-The card's menu (the three dots) offers *Open*, *Edit labels*, *Move to…* and *Delete*. Readers only see *Open*. Creators and Admins also see a checkbox in the top-left corner of each card, used to select several diagrams and move them together; see xref:user-guide:organize-processes-in-folders.adoc#move-processes[Move processes].
+The card's menu (the three dots) offers *Open*, *Duplicate*, *Edit labels*, *Move to…* and *Delete*. Readers only see *Open*. Creators and Admins also see a checkbox in the top-left corner of each card, used to select several diagrams and move them together; see xref:user-guide:organize-processes-in-folders.adoc#move-processes[Move processes].
 
 A folder tile shows the folder's name and group. Select it to open the folder. For Creators and Admins, its menu offers *New folder in "Name"*, *Rename folder "Name"*, *Move to…* and *Delete folder "Name"*; see xref:user-guide:organize-processes-in-folders.adoc[Organize processes in folders].
 
@@ -112,6 +112,38 @@ When several people open the same diagram, they edit it together in real time �
 == Save your work
 
 {productName} saves your changes automatically while you edit, at an interval set by an administrator (see xref:administration:application-settings.adoc[Application settings]). To save at once, select *Save* in the editor. The editor shows "Diagram saved" only once the save has succeeded; if it fails, an error message says so and your changes stay unsaved. Each save also refreshes the diagram's thumbnail, so the card preview stays current. For details, see xref:user-guide:editing-diagrams.adoc#save-and-autosave[Save your work].
+
+[#duplicate]
+== Duplicate a diagram
+
+Duplicate a diagram to start a variant of an existing process without drawing it again. Creators can duplicate any diagram in their groups; Admins can duplicate any diagram. Readers cannot duplicate diagrams.
+
+NOTE: *Duplicate* is available from {productName} 1.2.
+
+On the diagram's card, open the menu (the three dots) and select *Duplicate*. The copy is created at once, with no confirmation, and a message says so, for example _"Expense Claim" duplicated_. The copy does not open: its card appears on the home page, at the same level as the original.
+
+The copy is an independent diagram: changing it does not change the original. It is named "Copy of" followed by the title of the original, in your language, for example `Copy of Expense Claim`. Two copies of the same diagram get the same title, because xref:user-guide:managing-diagrams.adoc#titles[titles do not have to be unique]: rename the copy in the editor.
+
+[cols="1,1",options="header"]
+|===
+| The copy takes | The copy does not take
+
+a|
+* the content of the diagram as it is at that moment, including the latest changes of the people who are editing it. A Call Activity of the copy calls the same process as in the original;
+* its description and its thumbnail;
+* its group;
+* its place: the same folder, under the same diagram, or at Home.
+
+a|
+* its comments;
+* its labels;
+* its versions: the copy starts its own history, and its card shows no version number until the copy is saved;
+* the connectors and actor filters attached to its tasks from the xref:user-guide:marketplace-connectors.adoc[marketplace];
+* the diagrams filed under the original: only the diagram itself is duplicated;
+* its author: you are the author of the copy.
+|===
+
+*Duplicate* is offered on diagram cards only. The Tree view and the search results do not offer it, so a diagram filed under another diagram, which has no card, cannot be duplicated from the home page.
 
 [#delete]
 == Delete a diagram

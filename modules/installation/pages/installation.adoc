@@ -62,5 +62,5 @@ xref:installation:configuration.adoc[[.card-title]#Configuration reference# [.ca
 
 [.card.card-index]
 --
-xref:installation:upgrade.adoc[[.card-title]#Upgrade Process Designer# [.card-body.card-content-overflow]#pass:q[Upgrade a 1.0.x installation to 1.1: back up, check the database, replace the application, and see what changes.]#]
+xref:installation:upgrade.adoc[[.card-title]#Upgrade Process Designer# [.card-body.card-content-overflow]#pass:q[Upgrade a 1.1.0 installation to 1.2.0, or a 1.0.x installation to 1.1: back up, replace the application, and see what changes.]#]
 --

@@ -41,6 +41,7 @@ The following matrix lists every capability against the three roles. Each "Yes" 
 
 | List, search and open diagrams | Yes | Yes | Yes
 | Create a diagram | Yes | Yes | No
+| Duplicate a diagram | Yes | Yes | No
 | Edit and save a diagram | Yes | Yes | No
 | Edit the labels of a diagram | Yes | Yes | No
 | Delete a diagram | Yes | Yes | No
