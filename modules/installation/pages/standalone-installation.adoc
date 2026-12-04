@@ -159,20 +159,20 @@ After=network.target postgresql.service
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/process-designer-1.1.0-standalone
-ExecStart=/opt/process-designer-1.1.0-standalone/start.sh
+WorkingDirectory=/opt/process-designer-1.2.0-standalone
+ExecStart=/opt/process-designer-1.2.0-standalone/start.sh
 Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
 ----
 
-Replace `/opt/process-designer-1.1.0-standalone` with the folder you extracted. If Java is not on the default `PATH`, add `Environment=JAVA_HOME=<java-home>` to the `[Service]` section. Under systemd the console output goes to the journal. Read it with `journalctl -u process-designer`, and see xref:administration:logging.adoc[Logs and log levels] for retention.
+Replace `/opt/process-designer-1.2.0-standalone` with the folder you extracted. If Java is not on the default `PATH`, add `Environment=JAVA_HOME=<java-home>` to the `[Service]` section. Under systemd the console output goes to the journal. Read it with `journalctl -u process-designer`, and see xref:administration:logging.adoc[Logs and log levels] for retention.
 
 [#upgrade]
 == Upgrade
 
-To upgrade an existing installation, extract the new archive into a new directory and carry over `config.env` and `licenses/`: see xref:installation:upgrade.adoc#standalone[Upgrade the standalone distribution].
+To upgrade an existing installation, extract the new archive into a new directory and carry over `config.env` and `licenses/`: see xref:installation:upgrade.adoc[Upgrade Process Designer], which has a section for the standalone distribution in each upgrade.
 
 [#troubleshooting]
 == Troubleshooting
@@ -187,7 +187,7 @@ The URL must start with `jdbc:postgresql://`. Move any credentials out of the UR
 The host has no suitable Java runtime, or the wrapper cannot find it. Install a Java 17+ runtime, or point `JAVA_HOME` (or `JRE_HOME`) at one, and check with `java -version`.
 
 The application exits during startup::
-Read the console output — it names the cause. The most common ones are an unreachable database (verify the host and port in `DATABASE_URL`, and any firewall in between), wrong credentials in `SPRING_DATASOURCE_USERNAME` / `SPRING_DATASOURCE_PASSWORD`, or `PORT` already in use. After an upgrade, a failing migration `V26` means the import log check was skipped: run it as described in xref:installation:upgrade.adoc#standalone-stop-and-back-up[Stop 1.0 and back it up], then start the application again.
+Read the console output — it names the cause. The most common ones are an unreachable database (verify the host and port in `DATABASE_URL`, and any firewall in between), wrong credentials in `SPRING_DATASOURCE_USERNAME` / `SPRING_DATASOURCE_PASSWORD`, or `PORT` already in use. After an upgrade from 1.0.x, a failing migration `V26` means the import log check was skipped: run it as described in xref:installation:upgrade.adoc#standalone-stop-and-back-up[Stop 1.0 and back it up], then start the application again.
 
 The application starts but the browser cannot reach it::
 Confirm you are using the port set in `PORT` (default `8080`) and that the host firewall allows it. If the pages load but actions fail behind a reverse proxy, check that the proxy forwards `X-Forwarded-Proto` and the original host. If users do not see each other's changes in real time, check that it forwards WebSocket connections on `/ws`. See xref:installation:configuration.adoc#tls-hardening[TLS hardening].

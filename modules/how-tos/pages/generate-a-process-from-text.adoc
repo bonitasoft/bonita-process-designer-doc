@@ -19,7 +19,7 @@ image::getting-started:home-dashboard.png[The home dashboard with the Create New
 . On the *How would you like to start?* screen, choose *Generate with AI*.
 +
 image::getting-started:create-wizard-step2.png["Step 2 of the Create New Diagram wizard, with three choices: From Scratch, Generate with AI and Import BPMN"]
-. On the *Describe your process* screen, type a plain-language description of your process in *Process Description*. Write in English, and describe the steps and decisions in order, for example:
+. On the *Describe your process* screen, type a plain-language description of your process in *Process Description*. Write in English, stay within the maximum length that the counter under the field shows, and describe the steps and decisions in order, for example:
 +
 [source,text]
 ----

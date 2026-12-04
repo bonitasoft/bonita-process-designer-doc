@@ -3,6 +3,135 @@
 
 {description}
 
+[[v1.2]]
+== Bonita Process Designer 1.2
+
+Released on December 3, 2026 (version 1.2.0).
+
+{productName} 1.2 lets you duplicate a diagram, names the three states of a group's AI quota, lets an Admin delete a user who created diagrams by handing those diagrams over to another user, and shows the prompt length limit in the creation wizard. It also fixes the loss of content on large imports and on large diagrams edited in real time.
+
+[IMPORTANT]
+====
+*Upgrading from 1.1.0:* back up the database first. With the Docker distribution, use the Compose files of 1.2.0, because the image has a new name. A diagram whose import was cut short by 1.1.0 is not repaired by the upgrade: import its file again in 1.2. Read the <<v12-upgrade,upgrade notes>>, then follow xref:installation:upgrade.adoc#from-1-1[Upgrade from 1.1.0 to 1.2.0].
+====
+
+[discrete]
+=== Highlights
+
+* *Duplicate a diagram* — the menu of a diagram card has a new *Duplicate* action, for Creators and Admins. The copy is an independent diagram named "Copy of" followed by the title of the original, in your language. It belongs to the same group as the original and is filed in the same place. It takes the content of the diagram, its description and its thumbnail. It does not take the comments, the labels, the version history, or the connectors and actor filters attached to its tasks. See xref:user-guide:managing-diagrams.adoc#duplicate[Duplicate a diagram].
+* *AI quota of a group: three named states* — the quota dialog of a group offers *Unlimited*, *Limited*, with a maximum number of generations, and *Disabled*. Before, one number field carried the three: an empty field meant unlimited, and `0` meant blocked. The dialog says that each generation counts for 30 days, and warns you before you save a choice that blocks the group at once. The group card states the situation in words: no limit, usage against the limit, quota reached, or AI disabled. A member of a group whose AI generation is disabled is told so, instead of being told that the quota is reached. See xref:administration:ai-quota.adoc[Manage AI quota].
+* *Delete a user who created diagrams* — in 1.1, this deletion was refused. The *Delete User* dialog now shows how many diagrams the user created, and asks you to choose the Creator or Admin who takes them over. The *Delete User* button becomes available once you have chosen. See xref:administration:user-management.adoc#delete-user[Delete a user].
+* *Prompt length in the creation wizard* — the *Process Description* field of the *Create New Diagram* wizard shows a character counter against the *AI Prompt Max Length* setting, and the wizard refuses a longer description before it creates the diagram. The server now applies this setting to every generation request. Before, it limited only the AI panel of the editor. See xref:user-guide:ai-generation.adoc#generate-from-text[Generate a diagram from text].
+* *An empty description stays empty* — clearing the description of a diagram in the editor used to store the English text `No description`, which every user then read untranslated on the diagram card. The description is now stored empty, and the card of a diagram without a description shows "No description" in the language of each user. The upgrade empties the descriptions that hold exactly that text.
+
+[discrete]
+=== Fixes
+
+*Large diagrams and real-time editing*
+
+* A large import no longer loses content a few seconds later. A `.bpmn` file of about 55 elements or more was shown complete, then lost its pool, most of its flows and its annotations, because the server had stored only part of it. Moving about 65 elements at once had the same cause. The server now stores the whole document. A diagram stored incomplete by 1.1.0 stays incomplete: see the <<v12-upgrade,upgrade notes>>.
+* Selecting every element of a large diagram and deleting them is stored: part of the deleted elements used to come back after a reload. The deletion of a selection is also a single undo step.
+* A pool is never drawn over its content. After a delete and an undo, or on some imported files, the pool was stacked above its lanes and tasks, so that a click on a task did not select it. This is corrected when a diagram is loaded, which also repairs a diagram stored in that state.
+* Fast pointer movements no longer drop edits. Dragging the end of a flow or resizing a lane on a high-refresh display could send more messages than the server accepts, and the canvas then differed from the stored diagram.
+* The editor is read-only while the real-time connection is being restored. Before, the canvas stayed editable for the few seconds before the reconnection, and everything done in that time was discarded, with a "Diagram saved" message. See <<v12-behavior-changes,Behavior changes>>.
+* An AI result that arrives while you are away from the editor is kept when you come back.
+* Closing a document tab no longer offers *Close Without Saving* over an edit that is already stored.
+* A connector attached right after opening a diagram stays attached.
+
+*Import*
+
+* Files exported by Bonita Studio import again. An import failed entirely, with a generic error and an empty *Import Logs* panel, as soon as the process had a connector on a service task, a call activity, or a task variable with a default value.
+* A pool that holds a data object, and a vertical pool, import. Before, the import stopped halfway.
+* Boundary events stay attached to their activity. An imported or AI-generated boundary event listed in a lane was attached to the lane, and Bonita Studio could not load the next export.
+* Lanes are stacked in the order the file draws them, also when the file lists them in another order.
+* Names under events and gateways take up to four lines, and a longer name ends with an ellipsis. Before, they were cut after two lines, without any sign. An imported text annotation shows its whole text.
+* An import is stored without waiting for its import log: reloading the page while the log was being written could lose the import. The *Import Logs* panel is refreshed once the log is stored.
+* A `.json` file whose every element is unsupported is refused. Before, it replaced the diagram with an empty one.
+* A failed creation leaves no empty diagram. When the import or the AI generation of the creation wizard is refused (file refused, AI quota reached, AI disabled), the diagram is removed and the error is shown on the home page.
+
+*Editor*
+
+* A diagram that cannot be loaded is no longer shown as an empty, editable editor. A link to a diagram of another group shows an "Access denied" page, an unknown diagram shows "Diagram not found", and a server or network error shows "Couldn't load this diagram" with a *Retry* button.
+* An expired session is reported once, in a banner, instead of one generic error for each failing action.
+* The diagram name is saved when its field loses focus.
+* Long task names wrap to the height of the task, in the editor and in the PNG export, instead of two lines.
+* New elements get distinct default names, also when you create them from the handles of another element. A new task is named "Task" instead of "Activity"; existing diagrams are not renamed.
+* A BPMN+ export is confirmed by a normal message, not by the red banner of the simulation.
+* The highlighting of a simulation choice stays out of exported images and thumbnails.
+* The home-page thumbnail of a wide diagram is readable.
+* The inspector no longer overlaps the *Extensions* panel, and the *Modify* and *Analyze* buttons of the AI panel stay visible at the bottom of the panel.
+* Keyboard focus returns to the control that opened a dialog when the dialog closes.
+
+*Versions*
+
+* Automatic saves are grouped: see <<v12-behavior-changes,Behavior changes>>.
+* The confirmation of a restore can be read. It was shown on a page that was replaced at once.
+
+*Home page and administration*
+
+* The home page view that shows diagram cards is labelled *Cards* instead of *List*.
+* Readers get a welcome text for their role.
+* A Creator who belongs to no group sees why creation is unavailable: the disabled buttons look disabled, and the notice stands out.
+* A folder name that differs from another one only by a non-breaking space or by repeated spaces no longer passes the duplicate check. New names are stored with single spaces.
+* Uploading a wrong license file no longer locks everyone out. The installed license used to be deleted before the uploaded file was checked. It is now kept until the new file is accepted.
+* The connector catalog no longer fails when the server has used up the hourly allowance of unauthenticated requests that GitHub grants to its address. Two optional variables address it: see the <<v12-upgrade,upgrade notes>>.
+
+*Languages*
+
+* The editor follows your language in more places: the field labels and values of the inspector, the save messages and the toolbar, including after you switch language without reloading.
+* The texts of the editor itself (toolbar tooltips, simulation hints, export refusals) are available in Spanish, Italian, Japanese and Brazilian Portuguese. They existed in English and French only.
+* The *Cancel*, *Confirm* and *OK* buttons of dialogs, and the steps of the creation wizard, follow your language.
+
+*AI*
+
+* The estimated duration of a generation no longer fails on an entry of the history that has no dates.
+* The memory used at start-up no longer grows with the size of the prompts and results of unfinished AI jobs.
+
+*Bonita Runtime mode*
+
+* Every `JSESSIONID` cookie of the request is tried. Another application on the same host could leave a cookie of the same name that hid the Bonita session, and a signed-in user was refused. The log now says why nobody is authenticated. See xref:installation:bonita-runtime-mode.adoc[Bonita Runtime mode].
+
+[discrete#v12-behavior-changes]
+=== Behavior changes
+
+* *Fewer automatic versions.* Automatic saves by the same user within five minutes update one version instead of adding one each time. A change of title, labels, description or thumbnail alone no longer creates a version. The optional `AUTO_SNAPSHOT_GROUPING_WINDOW_SECONDS` variable sets the window; `0` turns the grouping off.
+* *Read-only while reconnecting.* When the real-time connection is lost, the editor shows "Connection lost. Reconnecting… Editing is paused until the diagram is back in sync." and accepts no edit until the diagram is back. A Save during that time is refused with its own message. The first reconnection attempt takes about five seconds.
+* *AI prompt retention consent and AI generation are independent.* Revoking the consent used to switch AI generation off, and granting it switched generation on. Revoking it now only stops the retention of prompts: AI generation stays available as long as a provider key is configured. The upgrade switches AI generation back on for the installations that this coupling had switched off.
+* *New tasks are named "Task".*
+* *For scripts that call the API.* A group whose AI generation is disabled is answered `403` with the code `GROUP_AI_DISABLED`; `GROUP_AI_QUOTA_EXCEEDED` now only means that a limit of 1 or more is reached. `+PUT /diagrams/{id}+` answers `400` with the code `DIAGRAM_GROUP_IMMUTABLE` to a body that carries `groupId`: the key was accepted and ignored before. A refused license upload answers `400` with the code `LICENSE_REFUSED`. Deleting a user who created diagrams, without naming who takes them over, is refused with the code `USER_OWNS_DIAGRAMS`. A prompt longer than the *AI Prompt Max Length* setting is answered `400` with the code `INPUT_TOO_LARGE`. An unsupported HTTP method is answered `405` with an `Allow` header instead of `500`.
+
+[discrete#v12-upgrade]
+=== Upgrade notes
+
+Follow xref:installation:upgrade.adoc#from-1-1[Upgrade from 1.1.0 to 1.2.0]: it covers the Docker and standalone distributions, and how to go back to 1.1.0. In short:
+
+* *Back up the database* before you start 1.2.0. At its first start, 1.2.0 runs the database migrations `V29` and `V30` automatically, with no manual step. They change data only, no table and no column, and they cannot be undone: `V29` switches AI generation back on for a registered installation that has a provider key and whose AI generation is off, and `V30` empties the description of every diagram whose description is exactly `No description`.
+* *Import again the diagrams that 1.1.0 cut short.* The upgrade does not repair a diagram that 1.1.0 stored incomplete after a large import: it opens in 1.2 with the same elements as in 1.1.0. Import the original file again in 1.2, into the same diagram or as a new one.
+* *A valid license file is still required.* Nothing changes for an installation whose license is valid in 1.1.0.
+* *Docker distribution.* Use the Compose files of 1.2.0, from the archive or from the documentation: they run the image `{pd-docker-image}:1.2.0`, where the files of the 1.1.0 archive ran `process-designer:v1.1.0`. The `install.sh` and `install.bat` scripts of the archive load the image under that name, so the host still needs no access to a registry. The volume names are unchanged: the database, the license file and the certificate authority of Caddy are kept. If you changed the database password in the `docker-compose.yml` of the 1.1.0 archive, write it to the `.env` file as `POSTGRES_PASSWORD`: the 1.2.0 files read it there. Do not leave `PD_VERSION` set in `.env` from an earlier installation: it would keep the old version running.
+* *Standalone distribution.* Extract 1.2.0 next to your 1.1.0 folder, and copy your `config.env` and, if your license file is stored there (the default), your `licenses/` folder into the extracted `process-designer-1.2.0-standalone/` folder, next to `app.jar`.
+* *New optional variables.* `MARKETPLACE_GITHUB_TOKEN` is a GitHub token for the request that reads the connector catalog; it lifts the hourly limit that GitHub applies to unauthenticated requests. `MARKETPLACE_CATALOG_FILE` is the path of a `bonita-marketplace-<version>.zip` file that the application serves when it cannot reach GitHub, for an installation without internet access. `AUTO_SNAPSHOT_GROUPING_WINDOW_SECONDS` (default `300`) is described in <<v12-behavior-changes,Behavior changes>>. `API_DOCS_ENABLED` (default `false`) serves an API explorer, at `/swagger-ui/index.html`, to Admins only. The shipped Compose files do not pass these variables: to set one with Docker, add it to the `environment:` of the `app` service.
+* *Check the version* afterwards: the page footer, the `/actuator/info` endpoint and the diagnostic archive show `1.2.0`.
+
+[discrete]
+=== Security and privacy
+
+* *Updated dependencies.* PostgreSQL JDBC driver 42.7.15 and embedded Tomcat 10.1.62, which bring security fixes.
+* *Import Logs.* One value of an import log row was written to the page without escaping. It could not be exploited, because the server accepts three known values only. It is now escaped like the others.
+* *Encryption of the provider keys: a corrected statement.* Two documents shipped with the product said that the AI service encrypts the provider API keys "with AES-256". It uses Fernet (AES-128-CBC authenticated with HMAC-SHA256), and always has. If you quoted the former statement in a security questionnaire, correct it. No behavior changes.
+
+[discrete#v12-known-issues]
+=== Known issues
+
+* *A task name longer than three lines is cut, and a task cannot be resized.* The name ends with an ellipsis in the task. The whole name is kept in the diagram and in its BPMN export.
+* *After a reconnection, the undo history is empty.* An edit made in the instant the connection closed, under a tenth of a second, can also be lost.
+* *A dropped connection can go unnoticed during real-time editing.* Heartbeats are disabled on the real-time connection, so a connection that died without closing (a laptop waking from sleep, a Wi-Fi drop) still looks connected: edits made over it are lost, and the read-only protection described above does not start. After a network interruption, reload the diagram and check that your latest changes are there. See xref:user-guide:real-time-collaboration.adoc#known-issue-dropped-connection[Known issue: a dropped connection can look connected].
+* *Selecting every lane of a pool, without the pool, and pressing Delete removes them all* and leaves an empty pool. One undo restores them.
+* *The PNG export draws names in a fallback serif font*, and can crop a name under an event at the left and right edges of the image.
+* *There is no copy and paste in the editor.*
+* *Exported BPMN files declare `exporterVersion="1.0.0"`.* This value is fixed in the editor and does not follow the application version: do not use it to tell which release produced a file. Importing these files is not affected.
+* *The editor's source map is served without authentication.* `/bpmn-editor-bundle/bundle.js.map` can be downloaded before sign-in and exposes the editor's client-side source code. It contains no diagram or user data. If this is a concern, block that path on your reverse proxy.
+
 [[v1.1]]
 == Bonita Process Designer 1.1
 
@@ -84,7 +213,7 @@ Follow xref:installation:upgrade.adoc[Upgrade Process Designer]: it covers the D
 
 * *Exported BPMN files declare `exporterVersion="1.0.0"`.* This value is fixed in the editor and does not follow the application version: do not use it to tell which release produced a file. Importing these files is not affected.
 * *A dropped connection can go unnoticed during real-time editing.* Heartbeats are disabled on the real-time connection, so a connection that died without closing (a laptop waking from sleep, a Wi-Fi drop) still looks connected. Edits made over it are lost, and a Save can still report success. After a network interruption, reload the diagram and check that your latest changes are there. See xref:user-guide:real-time-collaboration.adoc#known-issue-dropped-connection[Known issue: a dropped connection can look connected].
-* *Deleting a user who created diagrams fails.* The deletion is refused with the message "User has _n_ diagram(s). Provide targetUserId query parameter for reassignment.", and the user is kept. This also affects 1.0.x. To stop such a user from signing in, reset their password and change their role to Reader. This does not end a session the user already has open: that session keeps the user's previous rights until it ends, after 30 minutes of inactivity by default. With Bonita authentication (`AUTH_MODE=bonita`), disable the account in Bonita instead. See xref:administration:user-management.adoc#delete-user-limitation[Known limitation: users who created diagrams].
+* *Deleting a user who created diagrams fails.* The deletion is refused with the message "User has _n_ diagram(s). Provide targetUserId query parameter for reassignment.", and the user is kept. This also affects 1.0.x. To stop such a user from signing in, reset their password and change their role to Reader. This does not end a session the user already has open: that session keeps the user's previous rights until it ends, after 30 minutes of inactivity by default. With Bonita authentication (`AUTH_MODE=bonita`), disable the account in Bonita instead. Fixed in 1.2: see xref:administration:user-management.adoc#delete-user[Delete a user].
 * *A link to a top-level folder can be ambiguous.* If you are an Admin or belong to several groups, you can see two top-level folders with the same name. A link to such a folder opens the first one.
 * *The editor's source map is served without authentication.* `/bpmn-editor-bundle/bundle.js.map` can be downloaded before sign-in and exposes the editor's client-side source code. It contains no diagram or user data. If this is a concern, block that path on your reverse proxy.
 

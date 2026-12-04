@@ -66,7 +66,7 @@ You can generate a diagram from a text description, and you can ask the AI to *m
 
 AI generation must be enabled by an administrator (the installation has to be registered and an AI provider configured) before the feature is available.
 
-Each group can have an *AI generation quota* over a rolling 30-day window. Generate and Modify count against the quota; Analyze does not, and a request that fails is not counted. When a group reaches its limit, further requests are refused with a clear message until earlier usage ages out of the window. A group with no limit set is unlimited. Administrators set and monitor quotas — see xref:administration:ai-quota.adoc[Manage AI quota] and the user-facing xref:user-guide:ai-generation.adoc[AI diagram generation] guide.
+Each group can have an *AI generation quota* over a rolling 30-day window. Generate and Modify count against the quota; Analyze does not, and a request that fails is not counted. When a group reaches its limit, further requests are refused with a clear message until earlier usage ages out of the window. A group with no limit set is unlimited. An administrator can also disable AI generation for a group: Generate and Modify are then refused, with a message that says so. Administrators set and monitor quotas — see xref:administration:ai-quota.adoc[Manage AI quota] and the user-facing xref:user-guide:ai-generation.adoc[AI diagram generation] guide.
 
 === Can multiple people edit a diagram at the same time?
 Yes. {productName} supports real-time collaboration: several users can open and edit the same diagram simultaneously.

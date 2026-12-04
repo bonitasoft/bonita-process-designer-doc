@@ -64,19 +64,34 @@ A reset does not sign the user out. A session the user already has open stays va
 [#delete-user]
 == Delete a user
 
-. Select *Delete user* on the user's row.
-. In the *Delete User* dialog, select *Delete User* to confirm. The deletion cannot be undone.
+. Select *Delete user* on the user's row. The *Delete User* dialog opens, and checks whether the user created diagrams.
+. If the user created diagrams, the dialog says how many, for example "This user created 3 diagrams. Choose who takes them over before deleting." In *Reassign diagrams to*, choose the user who takes them over: see <<reassign-diagrams>>.
+. Select *Delete User* to confirm. The button is available at once when the user created no diagram. Otherwise, it becomes available once you have chosen who takes the diagrams over. The deletion cannot be undone.
 
 You cannot delete the last Admin (see <<last-admin,Last-admin protection>>).
 
-[#delete-user-limitation]
-=== Known limitation: users who created diagrams
+// TODO screenshot: the Delete User dialog for a user who created diagrams, with the Reassign diagrams to list
 
-Deleting a user who created diagrams fails. The deletion is refused with the message "User has _n_ diagram(s). Provide targetUserId query parameter for reassignment.", and the user is kept. The admin panel offers no way to transfer those diagrams to another user.
+[#reassign-diagrams]
+=== Reassign the diagrams of the deleted user
 
-To stop such a user from signing in, reset their password (see <<reset-password>>) and change their role to `Reader`. This does not end a session the user already has open: that session keeps the user's previous rights until it ends, after 30 minutes of inactivity by default. With Bonita authentication (`AUTH_MODE=bonita`), disable the account in Bonita instead.
+A user who created diagrams can be deleted only once another user takes these diagrams over.
 
-This is a stopgap, not a way to revoke access: it does not remove the account, and it does not act on an open session.
+The *Reassign diagrams to* list offers every other Creator and Admin, as "Full name (username)". Readers are not offered, because a Reader cannot create or edit a diagram. If there is no other Creator or Admin, the dialog says "No other Creator or Admin can take them over. Create or promote one first.", and the user cannot be deleted until you do.
+
+The user you choose takes over *all* the diagrams that the deleted user created: you cannot share them out between several users. For each of these diagrams:
+
+* the chosen user becomes its author: their name is shown on the diagram card, and the diagram is part of their *My processes* filter;
+* its group, its place in the folders, its content, its versions, its comments and its labels do not change.
+
+[IMPORTANT]
+====
+Becoming the author of a diagram does not give access to it. A Creator sees a diagram of a group only when they belong to that group: choose a user who belongs to the groups of these diagrams, or an Admin. One case differs: a diagram that has *no group* is visible only to its author and to Admins, so the chosen user does gain access to the diagrams without a group that the deleted user created. See xref:administration:permissions-and-roles.adoc#group-scoping[Group scoping and data isolation].
+====
+
+If the user creates a diagram between the moment the dialog opens and the moment you confirm, the deletion is refused with "This user now owns diagrams. Choose who takes them over, then delete again.", and the dialog then asks you to choose.
+
+NOTE: Reassigning diagrams is available from {productName} 1.2. In earlier versions, the deletion of a user who created diagrams was refused, and the admin panel offered no way to transfer the diagrams.
 
 == Allow users to register themselves
 

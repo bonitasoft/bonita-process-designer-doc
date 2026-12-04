@@ -11,7 +11,7 @@ To generate a diagram with AI you need:
 
 * The *Creator* or *Admin* role. A Creator works in their own groups. Readers cannot create or generate diagrams.
 * AI enabled for the installation: an administrator has *registered the installation* and *configured AI*. See xref:installation:first-time-setup.adoc[First-time setup].
-* Available xref:administration:ai-quota.adoc[group quota] — each group may have a limited number of AI requests over a rolling 30-day window. Generation is refused once the group reaches its cap.
+* Available xref:administration:ai-quota.adoc[group quota] — each group may have a limited number of AI requests over a rolling 30-day window. Generation is refused once the group reaches its cap, and when an administrator has disabled AI generation for the group.
 
 == Start a generation
 
@@ -22,7 +22,7 @@ You choose AI in the *Create New Diagram* wizard, and describe the process on it
 . On the *How would you like to start?* screen, choose *Generate with AI* (*Describe in plain language*).
 +
 image::create-wizard-step2.png["Step 2 of the Create New Diagram wizard, with three choices: From Scratch, Generate with AI and Import BPMN"]
-. On the *Describe your process* screen, type the description of the process in *Process Description*. Be specific about the steps, who performs them, and the decision points.
+. On the *Describe your process* screen, type the description of the process in *Process Description*. Be specific about the steps, who performs them, and the decision points. The counter under the field shows the number of characters against the maximum that an administrator set, 500 by default: a longer description is refused when you click *Generate*.
 +
 [TIP]
 ====
@@ -55,6 +55,6 @@ From here you can:
 
 == If generation fails
 
-Try again: most failures are temporary. When the failure happened on the server or on the AI service, the message shows a *Support ID* with a *Copy* button: quote it when you contact your administrator or Ofelia Support (see xref:ROOT:get-support.adoc#ai-support-id[The Support ID of an AI failure]). If your group has used its quota, wait for usage to age out of the 30-day window or ask an administrator to raise the xref:administration:ai-quota.adoc[group quota].
+Try again: most failures are temporary. When the failure happened on the server or on the AI service, the message shows a *Support ID* with a *Copy* button: quote it when you contact your administrator or Ofelia Support (see xref:ROOT:get-support.adoc#ai-support-id[The Support ID of an AI failure]). If your group has used its quota, wait for usage to age out of the 30-day window or ask an administrator to raise the xref:administration:ai-quota.adoc[group quota]. If the message says that AI generation is disabled for your group, only an administrator can change it.
 
 For the full reference — progress, resuming after a reload, the provider picker, failures and quota — see xref:user-guide:ai-generation.adoc[AI diagram generation].
